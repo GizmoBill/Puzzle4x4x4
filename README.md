@@ -2,11 +2,11 @@ Portable C++20 source that finds solutions to 4x4x4 cube puzzles like Tetris and
 
 Puzzle descriptors are provided for an 8-piece "Woodbox" puzzle I got at a craft show, the 12-piece Tetris cube, and the 13-piece Bedlam cube.
 
-There are two versions of the code. In the inheritance version the puzzle solver is an abstract base class, with derived classes for specific puzzles that provide piece descriptions and supporting virtual functions. In the template version, the solver is a template class whose template parameter is a class with static members that provide the puzzle-specific information. It was expected that the template versin would be faster, and indeed it is when both are compiled with the GNU G++ tool chain for an ARM/Linux target. The inheritance version is faster when both are compiled with the Visual Studio 2022 tool chain for an x64/Windows target, which suggests weakness in Microsoft's optimizer.
+There are two versions of the code. In the inheritance version the puzzle solver is an abstract base class, with derived classes for specific puzzles that provide piece descriptions and supporting virtual functions. In the template version, the solver is a template class whose template parameter is a class with static members that provide the puzzle-specific information. It was expected that the template version would be faster, and indeed it is when both are compiled with the GNU G++ tool chain for an ARM/Linux target. The inheritance version is faster when both are compiled with the Visual Studio 2022 tool chain for an x64/Windows target, which suggests weakness in Microsoft's optimizer.
 
-The code uses a simple commandline interface that allows the user the specify various operating parameters and which puzzles to solve. RUn with no commandline arguments to see the list of options.
+The code uses a simple commandline interface that allows the user the specify various operating parameters and which puzzles to solve. Run with no commandline arguments to see the list of options.
 
-Originally written in 2008 for C++98 and a Windows-specific target, updated in 2026 for C++20 and portability.
+Originally written in 2009 for C++98 and a Windows-specific target, updated in 2026 for C++20 and portability.
 
 Tested with the Visual Studio 2022 x64/Windows target tool chain, and the Windows cross-compiler aarch64-none-linux-gnu-g++ (Arm GNU Toolchain 14.2.Rel1).
 
