@@ -352,7 +352,8 @@ private:
   PuzzleStats<T> pStats_;     // Accumulated stats from all threads
   std::string output_;        // Accumulated output from all threads
 
-  // Generate all possible translations of occupied cubes of p. The piece need not be in canonical form.
+  // Generate all possible translations of occupied cubes of p. The piece need
+  // not be in canonical form.
   void TransGen_(Piece p);
 
   // Generate all possible poses (rotations and translations) of occupied cubes
@@ -371,8 +372,8 @@ private:
   // and is used to skip the exhaustive search of the remaining pieces if the partial
   // assembly is "dead". It works by doing a 3D connectivity analysis of the empty
   // cubes using 6-neighbor rules. The volume of any connected region is given to the
-  // puzzle-specific virtual function LiveCheck to see if the puzzle is still live.
-  // pieceIndex is the indx of the piece just placed.
+  // puzzle-specific static function LiveCheck to see if the puzzle is still live.
+  // pieceIndex is the index of the piece just placed.
   bool IsLive_(Piece assembly, int pieceIndex, PuzzleStats<T>&) const;
 
   //
@@ -382,19 +383,16 @@ private:
   {
     std::array<int, T::NumPieces> poseIndexStack;
     std::array<Piece, T::NumPieces + 1> assemblyStack;
-    //std::vector<int> poseIndexStack;
-    //std::vector<Piece> assemblyStack;
     PuzzleStats<T> pStats;
     std::string output;
 
     SolveState()
-      //: poseIndexStack(T::NumPieces), assemblyStack(T::NumPieces + 1)
     {
       assemblyStack[T::NumPieces] = ~(uint64_t)0;
     }
   };
 
-  Timer timer_;                // Time since the Puzzle object was constructed.
+  Timer timer_;                // Time since Solve was called.
   std::mutex lock_;
   std::vector<SolveState> solveStates_;
   int progressCount_;
@@ -404,10 +402,11 @@ private:
 
   void DisplayProgress_();
 
-  // Each thread calls this when if finds a solution. The string is appended to SolveState::output.
+  // Each thread calls this when if finds a solution. The string is appended to
+  // SolveState::output.
   std::string PrintSolution_(const int* poseIndexStack, const Piece* assemblyStack);
 
-  // Return number of seconds since processing started.
+  // Return number of seconds since solving started.
   double ElapsedSeconds_() const { return timer_.elapsedSeconds();}
 };
 
@@ -628,8 +627,8 @@ void Puzzle<T>::SolveEnd_(int threadIndex)
 template<typename T>
 void Puzzle<T>::Solve(int rot, bool useLive, int printCount, bool showLiveStats, int numThreads)
 {
-  std::cout << std::format("\n{}, {}live, {} threads\n",
-                           T::Identify(), useLive ? "" : "no ", numThreads);
+  std::cout << std::format("\n{}, {}live, {} threads, rotation {}\n",
+                           T::Identify(), useLive ? "" : "no ", numThreads, rot);
 
   timer_.restart();
 
@@ -867,6 +866,45 @@ Piece Bedlam::canon_[] =
   0x00100013ull   //   C         12            27          324
 };
 
+
+// ************************************
+// *                                  *
+// *  Rick Eason's L-Elements Puzzle  *
+// *                                  *
+// ************************************
+
+Piece L_ElementsCanon[] =
+{                 // Piece   Rotations    Translations    Poses    Size
+  0x00000117ull,  //   0         12            16          192       5
+  0x00000337ull,  //   1         24            16          384       7
+  0x01170117ull,  //   2         12            12          144      10
+  0x00130013ull,  //   3         12            27          324       6
+  0x03770377ull,  //   4         12            12          144      16
+  0x00000377ull,  //   5         12            16          192       8
+  0x00170017ull,  //   6         24            18          432       8
+  0x00000017ull,  //   7         24            24          576       4
+};
+
+template<bool Bob>
+struct L_Elements
+{
+  static int constexpr NumPieces = 8;
+
+  static bool LiveCheck(int volume, int pieceIndex)
+  {
+    return pieceIndex <= 2 ? (volume & 1) == 0 && volume >= 4 : (volume & 3) == 0;
+  }
+
+  static std::string Identify()
+  {
+    return std::format("L_Elements {}Bob", Bob ? "" : "no ");
+  }
+
+  static bool ValidPose(const Piece& p) { return !(Bob && p.Fits(0x9009000000009009ull)); }
+
+  static const Piece& Canon(int p) { return L_ElementsCanon[p]; }
+};
+
 // **********************
 // *                    *
 // *  Commandline Help  *
@@ -878,7 +916,7 @@ constexpr const char* commandHelp()
   return
     "Commandline options executed in order. For option parameters <e>,\n"
     "1 enables the option and 0 disables.\n\n"
-    "  bob=<e>      Use Bob's shortcut to solve Woodbox. Default {}\n"
+    "  bob=<e>      Use Bob's shortcut to solve Woodbox and L-Elements. Default {}\n"
     "  live=<e>     Use live pruning to solve puzzles. Default {}\n"
     "  pc=<n>       Print the first n solutions found. Default {}\n"
     "  rot=<n>      Solutions are printed at rotation 0 <= n < 24. Default {}\n"
@@ -887,6 +925,7 @@ constexpr const char* commandHelp()
     "  box          Solve the Woodbox 8-piece puzzle.\n"
     "  tetris       Solve the Tetris 12-piece puzzle.\n"
     "  bedlam       Solve the Bedlam 13-piece puzzle.\n"
+    "  lel          Solve Rick Eason's 8-piece L-Elements puzzle\n"
     ;
 }
 
@@ -933,6 +972,14 @@ int main(int argc, char* argv[])
 
     else if (cmd == "bedlam")
       Puzzle<Bedlam>().Solve(rot, live, printCount, showLiveStats, numThreads);
+
+    if (cmd == "lel")
+    {
+      if (bob)
+        Puzzle<L_Elements<true>>().Solve(rot, live, printCount, showLiveStats, numThreads);
+      else
+        Puzzle<L_Elements<false>>().Solve(rot, live, printCount, showLiveStats, numThreads);
+    }
 
     else if (sscanf(argv[arg], "bob=%u", &n) == 1 && n <= 1)
       bob = n != 0;

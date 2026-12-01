@@ -218,3 +218,63 @@ after finding N connected regions
  9:    15.82   53.30   28.60    2.29     .       .  
 10:    24.50   75.50     .       .       .       .  
 11:   100.00     .       .       .       .       .  
+8 physical processors, template version
+
+L_Elements Bob, live, 8 threads, rotation 11
+Thread 4 done at 0.010 seconds after 10 steps
+Thread 7 done at 0.010 seconds after 7 steps
+Thread 3 done at 0.010 seconds after 10 steps
+Thread 1 done at 0.010 seconds after 8 steps
+Thread 6 done at 0.010 seconds after 8 steps
+Thread 0 done at 0.011 seconds after 10 steps
+Thread 2 done at 0.011 seconds after 10 steps
+Thread 5 done at 0.012 seconds after 9 steps
+
+  16.1.25.6.20.22.34.119
+ 2 4 4 4     2 4 4 4     2 2 2 7     5 5 5 7    
+ 2 4 4 4     2 4 4 4     2 2 2 7     5 5 5 0    
+ 3 3 4 4     3 3 4 4     6 6 6 7     6 5 5 0    
+ 3 1 1 1     3 1 1 1     6 6 6 1     6 0 0 0    
+
+  23.3.24.2.13.15.35.101
+ 3 1 1 1     3 1 1 1     6 6 6 1     6 0 0 0    
+ 3 3 4 4     3 3 4 4     6 6 6 7     6 5 5 0    
+ 2 4 4 4     2 4 4 4     2 2 2 7     5 5 5 0    
+ 2 4 4 4     2 4 4 4     2 2 2 7     5 5 5 7    
+
+Piece  Poses  Solutions
+  0      72          72
+  1       6         314
+  2      72        7663
+  3      72      103512
+  4      72       21392
+  5      72        1480
+  6     144          14
+  7     144           2
+134447 levels, 9783072 iterations * 1.20 ns/iteration = 0.012 seconds
+
+188513 Live() calls, 28.7% dead
+
+For calls to IsLive that resulted in a dead assembly, the number of times
+that the given volume of the connected region was found dead
+             0          10          20          30          40          50
+0            0        2972           0         165           0           0
+1         2565        2137           0         223          74           0
+2         8872           0           0           0           0           0
+3         2265        2292           0         524           0           0
+4            0        3007           0        3420           0           0
+5         2499        2583           0        1273           0           0
+6         3742           0          14           0           0           0
+7         2212        2595          10          14           0           0
+8            0        5820           0           0           0           0
+9         1952        2754         120          34           0           0
+
+For pieces not assumed live but found live, percent of IsLive calls resolved
+after finding N connected regions
+         1       2       3       4       5       6
+ 1:   100.00     .       .       .       .       .  
+ 2:    99.54    0.46     .       .       .       .  
+ 3:    99.39    0.61     .       .       .       .  
+ 4:    65.47   29.51    4.79    0.23     .       .  
+ 5:    52.57   36.35   11.08     .       .       .  
+ 6:   100.00     .       .       .       .       .  

@@ -1,6 +1,6 @@
 Portable C++20 source that finds solutions to 4x4x4 cube puzzles like Tetris and Bedlam. Puzzles are specified by classes that provide piece descriptions and a few other supporting functions. The method is multi-thread exhaustive enumeration with search tree pruning based on 3D connectivity analysis that rejects impossible partial configurations.
 
-Puzzle descriptors are provided for an 8-piece "Woodbox" puzzle I got at a craft show, the 12-piece Tetris cube, and the 13-piece Bedlam cube.
+Puzzle descriptors are provided for an 8-piece "Woodbox" puzzle I got at a craft show, the 12-piece Tetris cube, the 13-piece Bedlam cube, and Rick Eason's 8-piece L-Elements cube.
 
 There are two versions of the code. In the inheritance version the puzzle solver is an abstract base class, with derived classes for specific puzzles that provide piece descriptions and supporting virtual functions. In the template version, the solver is a template class whose template parameter is a class with static members that provide the puzzle-specific information. It was expected that the template version would be faster, and indeed it is when both are compiled with the GNU G++ tool chain for an ARM/Linux target. The inheritance version is faster when both are compiled with the Visual Studio 2022 tool chain for an x64/Windows target, which suggests weakness in Microsoft's optimizer.
 
